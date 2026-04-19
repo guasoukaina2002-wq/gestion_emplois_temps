@@ -1,0 +1,39 @@
+<?php $__env->startSection('title', 'Planning — '.strtoupper($formateur->nom).' '.$formateur->prenom); ?>
+
+<?php $__env->startSection('content'); ?>
+<div class="space-y-6">
+    
+    <div class="flex items-center justify-between">
+    <div class="sm:flex sm:items-center sm:justify-between mb-8">
+        <div>
+            <h1 class="text-2xl font-bold text-gray-900 shadow-sm pb-2">Planning Formateur: <?php echo e($formateur->nom); ?> <?php echo e($formateur->prenom); ?></h1>
+            <p class="mt-2 text-sm text-gray-700"><?php echo e($formateur->specialite); ?> - <?php echo e($formateur->email); ?></p>
+        </div>
+        <div class="mt-4 sm:mt-0">
+            <a target="_blank" href="<?php echo e(route('admin.export.formateur', $formateur)); ?>" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700">
+                Exporter PDF
+            </a>
+            <a href="<?php echo e(route('admin.planning.formateurs')); ?>" class="ml-2 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 text-decoration-none">
+                Retour
+            </a>
+            <a href="<?php echo e(route('admin.seances.create')); ?>"
+               class="ml-2 bg-blue-700 text-white px-4 py-2 rounded-lg hover:bg-blue-800 text-sm inline-flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+                </svg>
+                Planifier une séance
+            </a>
+        </div>
+    </div>
+
+    
+    <?php echo $__env->make('partials.calendar-grid', [
+        'grid'     => $grid,
+        'mode'     => 'formateur',
+        'title'    => strtoupper($formateur->nom) . ' ' . $formateur->prenom,
+        'subtitle' => $formateur->specialite ?? 'Formateur',
+    ], array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+</div>
+<?php $__env->stopSection(); ?>
+
+<?php echo $__env->make('layouts.admin', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?><?php /**PATH C:\xampp\htdocs\gestion-emplois-du-temps (1) (1)\resources\views/admin/planning/formateur.blade.php ENDPATH**/ ?>
