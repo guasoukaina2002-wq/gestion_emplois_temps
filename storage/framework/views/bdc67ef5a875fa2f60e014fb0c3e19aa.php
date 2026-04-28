@@ -151,6 +151,33 @@ unset($__errorArgs, $__bag); ?>
 
                 
                 <div>
+                    <label for="date_debut_semaine" class="block text-sm font-medium text-gray-700 mb-1">
+                        Semaine du (choisir n'importe quelle date) <span class="text-red-500">*</span>
+                    </label>
+                    <input type="date" id="date_debut_semaine" name="date_debut_semaine"
+                           value="<?php echo e(old('date_debut_semaine', now()->startOfWeek()->toDateString())); ?>"
+                           class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-500 outline-none text-sm <?php $__errorArgs = ['date_debut_semaine'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?> border-red-400 <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>"
+                           required>
+                    <?php $__errorArgs = ['date_debut_semaine'];
+$__bag = $errors->getBag($__errorArgs[1] ?? 'default');
+if ($__bag->has($__errorArgs[0])) :
+if (isset($message)) { $__messageOriginal = $message; }
+$message = $__bag->first($__errorArgs[0]); ?>
+                        <p class="text-xs text-red-600 mt-1"><?php echo e($message); ?></p>
+                    <?php unset($message);
+if (isset($__messageOriginal)) { $message = $__messageOriginal; }
+endif;
+unset($__errorArgs, $__bag); ?>
+                </div>
+
+                <div>
                     <label for="jour" class="block text-sm font-medium text-gray-700 mb-1">
                         Jour <span class="text-red-500">*</span>
                     </label>

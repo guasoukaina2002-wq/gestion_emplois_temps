@@ -9,8 +9,13 @@
             <h1 class="text-2xl font-bold text-gray-900 shadow-sm pb-2">Planning Formateur: <?php echo e($formateur->nom); ?> <?php echo e($formateur->prenom); ?></h1>
             <p class="mt-2 text-sm text-gray-700"><?php echo e($formateur->specialite); ?> - <?php echo e($formateur->email); ?></p>
         </div>
-        <div class="mt-4 sm:mt-0">
-            <a target="_blank" href="<?php echo e(route('admin.export.formateur', $formateur)); ?>" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700">
+        <div class="mt-4 sm:mt-0 flex flex-col items-end gap-2">
+            <form method="GET" class="flex items-center gap-2 bg-gray-50 p-2 rounded-lg border border-gray-200">
+                <label for="week" class="text-sm font-medium text-gray-700">Semaine du :</label>
+                <input type="date" name="week" id="week" value="<?php echo e($week); ?>" class="border border-gray-300 rounded-md px-3 py-1 text-sm focus:ring-2 focus:ring-blue-500" onchange="this.form.submit()">
+            </form>
+            <div class="flex gap-2 mt-2">
+            <a target="_blank" href="<?php echo e(route('admin.export.formateur', ['formateur' => $formateur->id, 'week' => $week])); ?>" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700">
                 Exporter PDF
             </a>
             <a href="<?php echo e(route('admin.planning.formateurs')); ?>" class="ml-2 inline-flex items-center px-4 py-2 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 text-decoration-none">
@@ -23,6 +28,7 @@
                 </svg>
                 Planifier une séance
             </a>
+            </div>
         </div>
     </div>
 

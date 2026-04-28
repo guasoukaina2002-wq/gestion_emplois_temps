@@ -19,6 +19,7 @@ class PlanningController extends Controller
         $groupes  = null;
         $groupe   = null;
         $grid     = null;
+        $formateur = auth()->user()->formateur;
         $jours    = Seance::getJours();
         $creneaux = [1, 2, 3, 4];
 
@@ -34,7 +35,6 @@ class PlanningController extends Controller
             $grid    = $this->buildGrid($seances);
         } else {
             // Default to formateur's own planning
-            $formateur = auth()->user()->formateur;
             if ($formateur) {
                 $seances = $formateur->seances()->with(['formateur', 'salle', 'groupe'])->get();
                 $grid    = $this->buildGrid($seances);

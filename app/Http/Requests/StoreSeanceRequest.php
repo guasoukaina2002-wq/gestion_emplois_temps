@@ -42,9 +42,15 @@ class StoreSeanceRequest extends FormRequest
         $validator->after(function (Validator $validator) {
             $data = $this->validated();
 
+            if (isset($data['date_debut_semaine'])) {
+                $dateDebutSemaine = \Carbon\Carbon::parse($data['date_debut_semaine'])->startOfWeek()->toDateString();
+            } else {
+                return;
+            }
+
             if (isset($data['groupe_id'], $data['date_debut_semaine'], $data['jour'], $data['creneau'])) {
                 if (Seance::where('groupe_id', $data['groupe_id'])
-                    ->where('date_debut_semaine', $data['date_debut_semaine'])
+                    ->where('date_debut_semaine', $dateDebutSemaine)
                     ->where('jour', $data['jour'])
                     ->where('creneau', $data['creneau'])
                     ->exists()
@@ -55,7 +61,7 @@ class StoreSeanceRequest extends FormRequest
 
             if (isset($data['formateur_id'], $data['date_debut_semaine'], $data['jour'], $data['creneau'])) {
                 if (Seance::where('formateur_id', $data['formateur_id'])
-                    ->where('date_debut_semaine', $data['date_debut_semaine'])
+                    ->where('date_debut_semaine', $dateDebutSemaine)
                     ->where('jour', $data['jour'])
                     ->where('creneau', $data['creneau'])
                     ->exists()
@@ -66,7 +72,7 @@ class StoreSeanceRequest extends FormRequest
 
             if (isset($data['salle_id'], $data['date_debut_semaine'], $data['jour'], $data['creneau'])) {
                 if (Seance::where('salle_id', $data['salle_id'])
-                    ->where('date_debut_semaine', $data['date_debut_semaine'])
+                    ->where('date_debut_semaine', $dateDebutSemaine)
                     ->where('jour', $data['jour'])
                     ->where('creneau', $data['creneau'])
                     ->exists()

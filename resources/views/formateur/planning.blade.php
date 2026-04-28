@@ -64,11 +64,11 @@
                     </h3>
                 </div>
                 @if(isset($isOwnPlanning) && $isOwnPlanning && isset($formateur))
-                    <a target="_blank" href="{{ route('formateur.export.formateur', $formateur) }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700">
+                    <a target="_blank" href="{{ route('formateur.export.formateur', $formateur) }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700">
                         Exporter PDF
                     </a>
                 @elseif(isset($groupe))
-                    <a target="_blank" href="{{ route('formateur.export.groupe', $groupe) }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-green-600 hover:bg-green-700">
+                    <a target="_blank" href="{{ route('formateur.export.groupe', $groupe) }}" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-red-600 hover:bg-red-700">
                         Exporter PDF
                     </a>
                 @endif

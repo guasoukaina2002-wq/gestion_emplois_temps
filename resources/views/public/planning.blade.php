@@ -29,7 +29,7 @@
                 <div class="w-full sm:w-1/2">
                     <label for="groupe_id" class="block text-sm font-medium text-gray-700">Groupe</label>
                     <select id="groupe_id" name="groupe_id" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md" required {{ request('filiere_id') ? '' : 'disabled' }}>
-                        <option value="">Sélectionnez d'abord une filière</option>
+                        <option value="">Sélectionnez d'abord un groupe</option>
                         @if(isset($groupes))
                             @foreach($groupes as $g)
                                 <option value="{{ $g->id }}" {{ request('groupe_id') == $g->id ? 'selected' : '' }}>
